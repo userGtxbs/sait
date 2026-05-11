@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveMeet | Сайт знакомств</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #fef9f2;
+            color: #2d2418;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap');
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #ffe2cc;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d44c2f, #b73a1a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #7a5a4a;
+            font-weight: 600;
+        }
+        .nav-links a:hover { color: #d44c2f; }
+        .hero {
+            text-align: center;
+            padding: 50px 0 30px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2d2418, #b75a3a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #8b6f5a;
+            max-width: 600px;
+            margin: 12px auto 0;
+        }
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 40px 0 60px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .profile-card:hover { transform: translateY(-5px); }
+        .photo-wrapper {
+            height: 280px;
+            background: #e6d9cf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .no-image {
+            font-size: 0.8rem;
+            color: #b28b6f;
+            text-align: center;
+            padding: 20px;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .name-age {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+        .name {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .age {
+            background: #f0e4d8;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #c26e4a;
+        }
+        .city {
+            font-size: 0.85rem;
+            color: #9b806a;
+            margin-bottom: 10px;
+        }
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .interest-tag {
+            background: #f4ece4;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .btn-meet {
+            background: #d44c2f;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        footer {
+            text-align: center;
+            padding: 28px;
+            border-top: 1px solid #ffe2cc;
+            color: #aa8b72;
+            font-size: 0.8rem;
+        }
+        /* Админ панель */
+        .admin-panel {
+            background: #1f1b17;
+            color: #f0e4d8;
+            padding: 20px;
+            border-radius: 24px;
+            margin: 20px 0;
+            display: none;
+        }
+        .admin-panel input, .admin-panel textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 20px;
+            border: none;
+        }
+        .admin-panel button {
+            background: #d44c2f;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .close-modal {
+            background: #bba38e;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo" id="logoTrigger">LoveMeet</div>
+            <div class="nav-links">
+                <a href="#" id="openAbout">О нас</a>
+                <a href="#" id="openContact">Контакты</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <div class="hero">
+            <h1>Знакомства без границ</h1>
+            <p>Реальные люди, живые эмоции. Найди того, кто разделит твой ритм.</p>
+        </div>
+
+        <div id="adminPanel" class="admin-panel">
+            <h3>📝 Управление анкетами</h3>
+            <div id="profileForm">
+                <input type="text" id="editName" placeholder="Имя">
+                <input type="number" id="editAge" placeholder="Возраст">
+                <input type="text" id="editCity" placeholder="Город">
+                <input type="text" id="editPhoto" placeholder="Имя файла фото (например annaantaolevna.jpg)">
+                <input type="text" id="editTg" placeholder="Telegram (без @)">
+                <textarea id="editInterests" placeholder="Интересы через запятую (йога, кино)"></textarea>
+                <textarea id="editBio" placeholder="Краткое описание"></textarea>
+                <button id="saveProfileBtn">Сохранить (новая анкета)</button>
+                <button id="cancelEditBtn">Отмена</button>
+            </div>
+            <div id="profilesListAdmin" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="profiles-grid" id="profilesGrid"></div>
+    </div>
+</main>
+<footer>
+    <p>LoveMeet — безопасное пространство для знакомств. 18+</p>
+</footer>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Написать</h3>
+        <p id="modalTelegramText" style="margin: 12px 0; font-size: 1rem;"></p>
+        <button class="close-modal" id="closeModalBtn">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    // Анкеты по умолчанию (10 штук)
+    const defaultProfiles = [
+        { photo: "krutaiaMtanat.jpg", name: "Кристина", age: 24, city: "Москва", interests: ["Йога", "Фото"], bio: "Ищу приключений", tg: "AyamisAsh" },
+        { photo: "vonucaiatomara.jpg", name: "Томара", age: 27, city: "СПб", interests: ["Танцы"], bio: "Люблю смеяться", tg: "TomaraLove" },
+        { photo: "tomavshoker.jpg", name: "Тома", age: 22, city: "Казань", interests: ["Киберспорт"], bio: "Играю в Valorant", tg: "TomaShoker" },
+        { photo: "tomachilit.jpg", name: "Лиза", age: 26, city: "Новосибирск", interests: ["Горы"], bio: "Походы", tg: "LisaChill" },
+        { photo: "matanatkyrva.jpg", name: "Матанат", age: 25, city: "Баку", interests: ["Фитнес"], bio: "Честность и юмор", tg: "Matanat" },
+        { photo: "annaantaolevna.jpg", name: "Анна", age: 23, city: "Москва", interests: ["Путешествия"], bio: "Обожаю море", tg: "AnnaAnton" },
+        { photo: "seksimushia.jpg", name: "Сима", age: 21, city: "Краснодар", interests: ["Красота"], bio: "Модель", tg: "SimaSexy" },
+        { photo: "krasivalatoma.jpg", name: "Красива", age: 28, city: "Ростов", interests: ["Спорт"], bio: "Фитнес-тренер", tg: "KrasivaL" },
+        { photo: "krytaiaKompahka.jpg", name: "Компашка", age: 24, city: "Екат", interests: ["Вечеринки"], bio: "Тусовщица", tg: "KrutayaKom" },
+        { photo: "typaiaBabka.jpg", name: "Баба Таня", age: 55, city: "Деревня", interests: ["Огород"], bio: "Пирожки", tg: "BabkaT" }
+    ];
+
+    let profiles = [];
+
+    function loadProfiles() {
+        const saved = localStorage.getItem("lovemeet_profiles");
+        if (saved) {
+            profiles = JSON.parse(saved);
+        } else {
+            profiles = JSON.parse(JSON.stringify(defaultProfiles));
+            saveToLocal();
+        }
+        renderCards();
+        if (adminVisible) renderAdminList();
+    }
+
+    function saveToLocal() {
+        localStorage.setItem("lovemeet_profiles", JSON.stringify(profiles));
+    }
+
+    function renderCards() {
+        const grid = document.getElementById('profilesGrid');
+        grid.innerHTML = '';
+        profiles.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'profile-card';
+            const photoHtml = `<div class="photo-wrapper">
+                                    <img class="profile-photo" src="${p.photo}" alt="${p.name}" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'no-image\'>📷 ${p.photo}</div>'">
+                                </div>`;
+            const interestsHtml = (p.interests || []).map(i => `<span class="interest-tag">${i}</span>`).join('');
+            card.innerHTML = `
+                ${photoHtml}
+                <div class="card-content">
+                    <div class="name-age"><span class="name">${p.name}</span><span class="age">${p.age}</span></div>
+                    <div class="city">📍 ${p.city}</div>
+                    <div class="interests">${interestsHtml}</div>
+                    <div class="bio" style="font-size:0.85rem;">${p.bio}</div>
+                    <button class="btn-meet" data-tg="${p.tg}" data-name="${p.name}">Познакомиться</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        document.querySelectorAll('.btn-meet').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tg = btn.getAttribute('data-tg');
+                const name = btn.getAttribute('data-name');
+                document.getElementById('modalTitle').innerText = `Познакомиться с ${name}`;
+                document.getElementById('modalTelegramText').innerHTML = `С этой красоткой можно познакомиться здесь:<br><strong>@${tg}</strong>`;
+                document.getElementById('modal').style.display = 'flex';
+            });
+        });
+    }
+
+    // Админ панель (три клика по логотипу)
+    let clickCount = 0;
+    let adminVisible = false;
+    document.getElementById('logoTrigger').addEventListener('click', () => {
+        clickCount++;
+        if (clickCount === 3) {
+            adminVisible = !adminVisible;
+            document.getElementById('adminPanel').style.display = adminVisible ? 'block' : 'none';
+            if (adminVisible) renderAdminList();
+            clickCount = 0;
+        }
+        setTimeout(() => { clickCount = 0; }, 800);
+    });
+
+    function renderAdminList() {
+        const container = document.getElementById('profilesListAdmin');
+        container.innerHTML = '<h4>Существующие анкеты:</h4>';
+        profiles.forEach((p, i) => {
+            const div = document.createElement('div');
+            div.style.background = '#2a2520';
+            div.style.padding = '8px';
+            div.style.margin = '8px 0';
+            div.style.borderRadius = '16px';
+            div.innerHTML = `
+                <strong>${p.name}</strong> (${p.age}) - @${p.tg}
+                <button onclick="editProfile(${i})">✏️</button>
+                <button onclick="deleteProfile(${i})">🗑️</button>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    window.editProfile = function(idx) {
+        const p = profiles[idx];
+        document.getElementById('editName').value = p.name;
+        document.getElementById('editAge').value = p.age;
+        document.getElementById('editCity').value = p.city;
+        document.getElementById('editPhoto').value = p.photo;
+        document.getElementById('editTg').value = p.tg;
+        document.getElementById('editInterests').value = (p.interests || []).join(', ');
+        document.getElementById('editBio').value = p.bio;
+        // Временное хранение индекса
+        window.editIndex = idx;
+        document.getElementById('saveProfileBtn').innerText = 'Обновить анкету';
+    };
+
+    window.deleteProfile = function(idx) {
+        if (confirm('Удалить анкету?')) {
+            profiles.splice(idx, 1);
+            saveToLocal();
+            loadProfiles();
+            if (adminVisible) renderAdminList();
+        }
+    };
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        const name = document.getElementById('editName').value.trim();
+        if (!name) return alert('Имя обязательно');
+        const newProfile = {
+            photo: document.getElementById('editPhoto').value.trim() || 'default.jpg',
+            name: name,
+            age: parseInt(document.getElementById('editAge').value) || 18,
+            city: document.getElementById('editCity').value.trim() || 'Город',
+            interests: document.getElementById('editInterests').value.split(',').map(s=>s.trim()).filter(s=>s),
+            bio: document.getElementById('editBio').value.trim() || 'Приятно познакомиться',
+            tg: document.getElementById('editTg').value.trim() || 'unknown'
+        };
+        if (window.editIndex !== undefined && window.editIndex !== null) {
+            profiles[window.editIndex] = newProfile;
+            window.editIndex = null;
+            document.getElementById('saveProfileBtn').innerText = 'Сохранить (новая анкета)';
+        } else {
+            profiles.push(newProfile);
+        }
+        saveToLocal();
+        loadProfiles();
+        if (adminVisible) renderAdminList();
+        document.getElementById('editName').value = '';
+        document.getElementById('editAge').value = '';
+        document.getElementById('editCity').value = '';
+        document.getElementById('editPhoto').value = '';
+        document.getElementById('editTg').value = '';
+        document.getElementById('editInterests').value = '';
+        document.getElementById('editBio').value = '';
+    });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        window.editIndex = null;
+        document.getElementById('saveProfileBtn').innerText = 'Сохранить (новая анкета)';
+        document.getElementById('editName').value = '';
+        document.getElementById('editAge').value = '';
+        document.getElementById('editCity').value = '';
+        document.getElementById('editPhoto').value = '';
+        document.getElementById('editTg').value = '';
+        document.getElementById('editInterests').value = '';
+        document.getElementById('editBio').value = '';
+    });
+
+    // Модалка закрытия
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('modal').style.display = 'none';
+    window.onclick = (e) => { if (e.target === document.getElementById('modal')) document.getElementById('modal').style.display = 'none'; };
+
+    // О нас и контакты
+    document.getElementById('openAbout').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("Тут много том, много любви и живых знакомств. LoveMeet — место, где каждый найдёт свою историю.");
+    });
+    document.getElementById('openContact').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("Напишите нам: support@lovemeet.ru | Telegram @lovemeet_official");
+    });
+
+    loadProfiles();
+</script>
+</body>
+</html>
